@@ -1,5 +1,7 @@
 # PriorIDENT: Three-body demo
 
+[简体中文](./README.zh-CN.md)
+
 Two choices matter when identifying dynamics from noisy observations:
 **what goes into the dictionary**, and **how the regression is built**.
 This demo changes one choice at a time to show what a Hamiltonian prior
