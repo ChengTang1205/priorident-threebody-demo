@@ -73,6 +73,24 @@ At 10%, `prior/strong` has higher F1 than PriorIDENT. These are
 illustrative fixed-seed results, not averages or a claim that weak form
 always improves support recovery.
 
-The adaptive weak test-window principle follows Messenger and Bortz,
-[Weak SINDy for Partial Differential Equations](https://doi.org/10.1016/j.jcp.2021.110525)
-(2021).
+## Repository layout
+
+| File | Purpose |
+|---|---|
+| [`run_three_body_demo.m`](./run_three_body_demo.m) | Runs the four configurations at five noise levels and exports the results to CSV. |
+| [`buildPaperThreeBodyProblem.m`](./buildPaperThreeBodyProblem.m) | Simulates the reference perturbed figure-eight trajectory and supplies reproducible noisy observations. |
+| [`three_body_dictionary.m`](./three_body_dictionary.m) | Builds the scalar candidate features and maps them to vector-valued dynamics for the Hamiltonian-informed configurations. |
+| [`three_body_test_window.m`](./three_body_test_window.m) | Chooses the half-width and polynomial degree of the temporal test functions. |
+| [`fit_three_body_cases.m`](./fit_three_body_cases.m) | Builds the strong- and weak-form regressions and fits the four configurations to the same observations. |
+| [`fitSparseRR.m`](./fitSparseRR.m) | Generates candidate fits with subspace pursuit, trims low-contribution terms, and selects a model using reduction in residual (RR). |
+| [`three_body_config.m`](./three_body_config.m) | Defines regression settings and the four configuration names. |
+| [`supportMetrics.m`](./supportMetrics.m) | Computes support-recovery metrics and relative coefficient error in the model's own coordinates. |
+| [`test_three_body_reproduction.m`](./test_three_body_reproduction.m) | Checks the Hamiltonian mapping, model-selection edge cases, and adaptive test window. |
+| `README.md` | Explains how to run the demo and interpret its results. |
+| [`.gitignore`](./.gitignore) | Excludes generated outputs and local editor or operating-system files. |
+
+## Method references
+
+- **Weak SINDy — adaptive test-window selection.** In `three_body_test_window.m`, the spectral-cutoff principle from Messenger and Bortz's [*Weak SINDy for Partial Differential Equations*](https://doi.org/10.1016/j.jcp.2021.110525) (2021) guides the choice of temporal test functions.
+- **WeakIdent — contribution-based trimming.** In `fitSparseRR.m`, candidate terms with small contributions are removed before refitting, following the trimming idea introduced by Tang et al. in [*WeakIdent*](https://arxiv.org/abs/2211.03134) (2023).
+- **GP-IDENT — residual-based model selection.** After trimming and refitting, `fitSparseRR.m` uses the reduction-in-residual (RR) criterion introduced by He et al. in [*GP-IDENT*](https://arxiv.org/abs/2304.05543) (2023) to select among the candidate fits.
